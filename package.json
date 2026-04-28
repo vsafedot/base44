@@ -1,0 +1,19 @@
+{
+  "name": "config-app-generator",
+  "version": "1.0.0",
+  "description": "Config-driven application generator - Full Stack Developer Internship Demo",
+  "scripts": {
+    "setup": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": ["config-driven", "app-generator", "full-stack", "nextjs", "nodejs", "postgresql"],
+  "author": "",
+  "license": "MIT"
+}

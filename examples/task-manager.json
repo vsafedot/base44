@@ -1,0 +1,111 @@
+{
+  "name": "Task Manager",
+  "version": "1.0.0",
+  "database": {
+    "tables": [
+      {
+        "name": "tasks",
+        "fields": [
+          { "name": "title", "type": "string", "required": true },
+          { "name": "description", "type": "text" },
+          { "name": "status", "type": "string", "default": "pending" },
+          { "name": "priority", "type": "string", "default": "medium" },
+          { "name": "due_date", "type": "date" },
+          { "name": "completed", "type": "boolean", "default": false }
+        ]
+      },
+      {
+        "name": "categories",
+        "fields": [
+          { "name": "name", "type": "string", "required": true, "unique": true },
+          { "name": "color", "type": "string" }
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "pages": [
+      {
+        "path": "/tasks",
+        "type": "table",
+        "title": "All Tasks",
+        "dataSource": "tasks"
+      },
+      {
+        "path": "/tasks/new",
+        "type": "form",
+        "title": "Create Task",
+        "dataSource": "tasks",
+        "fields": [
+          { "name": "title", "label": "Task Title", "type": "text", "required": true },
+          { "name": "description", "label": "Description", "type": "textarea" },
+          {
+            "name": "status",
+            "label": "Status",
+            "type": "select",
+            "options": [
+              { "label": "Pending", "value": "pending" },
+              { "label": "In Progress", "value": "in_progress" },
+              { "label": "Completed", "value": "completed" }
+            ]
+          },
+          {
+            "name": "priority",
+            "label": "Priority",
+            "type": "select",
+            "options": [
+              { "label": "Low", "value": "low" },
+              { "label": "Medium", "value": "medium" },
+              { "label": "High", "value": "high" }
+            ]
+          },
+          { "name": "due_date", "label": "Due Date", "type": "date" },
+          { "name": "completed", "label": "Mark as Completed", "type": "checkbox" }
+        ]
+      },
+      {
+        "path": "/categories",
+        "type": "table",
+        "title": "Categories",
+        "dataSource": "categories"
+      }
+    ]
+  },
+  "apis": [
+    { "path": "/tasks", "method": "GET", "table": "tasks", "action": "list", "auth": true },
+    { "path": "/tasks", "method": "POST", "table": "tasks", "action": "create", "auth": true },
+    { "path": "/tasks/:id", "method": "GET", "table": "tasks", "action": "read", "auth": true },
+    { "path": "/tasks/:id", "method": "PUT", "table": "tasks", "action": "update", "auth": true },
+    { "path": "/tasks/:id", "method": "DELETE", "table": "tasks", "action": "delete", "auth": true },
+    { "path": "/categories", "method": "GET", "table": "categories", "action": "list", "auth": true },
+    { "path": "/categories", "method": "POST", "table": "categories", "action": "create", "auth": true }
+  ],
+  "localization": {
+    "defaultLanguage": "en",
+    "languages": ["en", "es", "fr"],
+    "translations": {
+      "en": {
+        "tasks": "Tasks",
+        "categories": "Categories",
+        "create_task": "Create Task",
+        "all_tasks": "All Tasks"
+      },
+      "es": {
+        "tasks": "Tareas",
+        "categories": "Categorías",
+        "create_task": "Crear Tarea",
+        "all_tasks": "Todas las Tareas"
+      },
+      "fr": {
+        "tasks": "Tâches",
+        "categories": "Catégories",
+        "create_task": "Créer une Tâche",
+        "all_tasks": "Toutes les Tâches"
+      }
+    }
+  },
+  "notifications": {
+    "email": true,
+    "events": ["task_created", "task_completed"]
+  }
+}

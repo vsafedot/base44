@@ -1,0 +1,71 @@
+{
+  "name": "Blog Platform",
+  "version": "1.0.0",
+  "database": {
+    "tables": [
+      {
+        "name": "posts",
+        "fields": [
+          { "name": "title", "type": "string", "required": true },
+          { "name": "slug", "type": "string", "unique": true },
+          { "name": "content", "type": "text", "required": true },
+          { "name": "excerpt", "type": "text" },
+          { "name": "published", "type": "boolean", "default": false },
+          { "name": "views", "type": "number", "default": 0 }
+        ]
+      },
+      {
+        "name": "comments",
+        "fields": [
+          { "name": "post_id", "type": "string", "required": true },
+          { "name": "author_name", "type": "string", "required": true },
+          { "name": "author_email", "type": "email", "required": true },
+          { "name": "content", "type": "text", "required": true },
+          { "name": "approved", "type": "boolean", "default": false }
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "pages": [
+      {
+        "path": "/posts",
+        "type": "table",
+        "title": "All Posts",
+        "dataSource": "posts"
+      },
+      {
+        "path": "/posts/new",
+        "type": "form",
+        "title": "Write New Post",
+        "dataSource": "posts",
+        "fields": [
+          { "name": "title", "label": "Post Title", "type": "text", "required": true },
+          { "name": "slug", "label": "URL Slug", "type": "text", "required": true },
+          { "name": "excerpt", "label": "Excerpt", "type": "textarea" },
+          { "name": "content", "label": "Content", "type": "textarea", "required": true },
+          { "name": "published", "label": "Publish Now", "type": "checkbox" }
+        ]
+      },
+      {
+        "path": "/comments",
+        "type": "table",
+        "title": "Comments",
+        "dataSource": "comments"
+      }
+    ]
+  },
+  "apis": [
+    { "path": "/posts", "method": "GET", "table": "posts", "action": "list", "auth": false },
+    { "path": "/posts", "method": "POST", "table": "posts", "action": "create", "auth": true },
+    { "path": "/posts/:id", "method": "GET", "table": "posts", "action": "read", "auth": false },
+    { "path": "/posts/:id", "method": "PUT", "table": "posts", "action": "update", "auth": true },
+    { "path": "/posts/:id", "method": "DELETE", "table": "posts", "action": "delete", "auth": true },
+    { "path": "/comments", "method": "GET", "table": "comments", "action": "list", "auth": true },
+    { "path": "/comments", "method": "POST", "table": "comments", "action": "create", "auth": false }
+  ],
+  "localization": {
+    "defaultLanguage": "en",
+    "languages": ["en", "es"]
+  }
+}

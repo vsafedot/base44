@@ -1,0 +1,70 @@
+{
+  "name": "Simple CRM",
+  "database": {
+    "tables": [
+      {
+        "name": "contacts",
+        "fields": [
+          { "name": "first_name", "type": "string", "required": true },
+          { "name": "last_name", "type": "string", "required": true },
+          { "name": "email", "type": "email", "required": true, "unique": true },
+          { "name": "phone", "type": "string" },
+          { "name": "company", "type": "string" },
+          { "name": "notes", "type": "text" }
+        ]
+      },
+      {
+        "name": "deals",
+        "fields": [
+          { "name": "contact_id", "type": "string" },
+          { "name": "title", "type": "string", "required": true },
+          { "name": "amount", "type": "number" },
+          { "name": "stage", "type": "string", "default": "lead" },
+          { "name": "closed_date", "type": "date" }
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "pages": [
+      {
+        "path": "/contacts",
+        "type": "table",
+        "title": "Contacts",
+        "dataSource": "contacts"
+      },
+      {
+        "path": "/contacts/new",
+        "type": "form",
+        "title": "Add Contact",
+        "dataSource": "contacts",
+        "fields": [
+          { "name": "first_name", "label": "First Name", "type": "text", "required": true },
+          { "name": "last_name", "label": "Last Name", "type": "text", "required": true },
+          { "name": "email", "label": "Email", "type": "email", "required": true },
+          { "name": "phone", "label": "Phone", "type": "text" },
+          { "name": "company", "label": "Company", "type": "text" },
+          { "name": "notes", "label": "Notes", "type": "textarea" }
+        ]
+      },
+      {
+        "path": "/deals",
+        "type": "table",
+        "title": "Deals",
+        "dataSource": "deals"
+      }
+    ]
+  },
+  "apis": [
+    { "path": "/contacts", "method": "GET", "table": "contacts", "action": "list", "auth": true },
+    { "path": "/contacts", "method": "POST", "table": "contacts", "action": "create", "auth": true },
+    { "path": "/contacts/:id", "method": "PUT", "table": "contacts", "action": "update", "auth": true },
+    { "path": "/contacts/:id", "method": "DELETE", "table": "contacts", "action": "delete", "auth": true },
+    { "path": "/deals", "method": "GET", "table": "deals", "action": "list", "auth": true },
+    { "path": "/deals", "method": "POST", "table": "deals", "action": "create", "auth": true }
+  ],
+  "localization": {
+    "defaultLanguage": "en",
+    "languages": ["en"]
+  }
+}
